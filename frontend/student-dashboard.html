@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard - Career Outcome Tracker</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="app-shell">
+        <aside class="sidebar">
+            <div class="sidebar-logo">
+                <div class="sidebar-logo-icon">🎓</div>
+                <div>
+                    <div class="sidebar-logo-text">Career Tracker</div>
+                    <div class="sidebar-role">Student Portal</div>
+                </div>
+            </div>
+            <ul class="sidebar-nav">
+                <li><a class="sidebar-link active" href="student-dashboard.html"><span class="icon">🏠</span>Dashboard</a></li>
+                <li><a class="sidebar-link" href="academic.html"><span class="icon">📚</span>Academic Records</a></li>
+                <li><a class="sidebar-link" href="skills.html"><span class="icon">💡</span>Skills & Certifications</a></li>
+                <li><a class="sidebar-link" href="internship.html"><span class="icon">💼</span>Internships</a></li>
+                <li><a class="sidebar-link" href="placement.html"><span class="icon">🎯</span>Placements</a></li>
+                <li><button class="sidebar-link" style="width:100%;border:none;background:none;text-align:left;" onclick="logout()"><span class="icon">↩</span>Logout</button></li>
+            </ul>
+            <div class="sidebar-footer">Academic & career overview in one place.</div>
+        </aside>
+
+        <main class="app-main">
+            <div class="app-topbar">
+                <div>
+                    <h1>Dashboard</h1>
+                    <p style="font-size:12px;color:#6b7280;margin-top:2px;">Quick view of your current academic & career status.</p>
+                </div>
+                <div class="app-user-chip" id="studentName"></div>
+            </div>
+
+            <div class="container" style="margin:0;padding:0;">
+                <div class="dashboard-cards">
+                    <div class="card">
+                        <h3>CGPA</h3>
+                        <p id="cgpaDisplay" class="card-value">-</p>
+                        <p style="font-size:12px;color:#6b7280;margin-top:6px;">Latest academic performance</p>
+                    </div>
+                    <div class="card">
+                        <h3>Skills Approved</h3>
+                        <p id="skillsCount" class="card-value">-</p>
+                        <p style="font-size:12px;color:#6b7280;margin-top:6px;">Verified by admin</p>
+                    </div>
+                    <div class="card">
+                        <h3>Internships</h3>
+                        <p id="internshipCount" class="card-value">-</p>
+                        <p style="font-size:12px;color:#6b7280;margin-top:6px;">Total internships recorded</p>
+                    </div>
+                    <div class="card">
+                        <h3>Placement Status</h3>
+                        <p id="placementStatus" class="card-value">-</p>
+                        <p style="font-size:12px;color:#6b7280;margin-top:6px;">Current placement outcome</p>
+                    </div>
+                </div>
+
+                <div class="card" style="margin-top:24px;">
+                    <h3>Smart Career Insights</h3>
+                    <p id="feedbackText" style="margin-top:8px;font-size:14px;color:#374151;">Loading personalised feedback...</p>
+                    <div id="badgesContainer" style="margin-top:12px;display:flex;flex-wrap:wrap;gap:8px;"></div>
+                </div>
+
+                <div class="card small-chart-card" style="margin-top:18px;">
+                    <h3>Performance Overview</h3>
+                    <canvas id="studentPerformanceChart" height="120" style="margin-top:10px;max-height:120px;"></canvas>
+                </div>
+
+                <div class="card" style="margin-top:18px;">
+                    <h3>4-Week Improvement Roadmap</h3>
+                    <div id="roadmapList" class="data-list" style="margin-top:10px;"></div>
+                </div>
+
+                <div class="card" style="margin-top:18px;">
+                    <h3>Eligible Placement Drives (Upcoming)</h3>
+                    <div id="eligibleDrivesList" class="data-list" style="margin-top:10px;"></div>
+                </div>
+
+                <h2 style="margin:26px 0 14px;color:#111827;font-size:16px;">Quick navigation</h2>
+                <div class="dashboard-menu">
+                    <a href="academic.html" class="menu-item">
+                        <h3>Academic Details</h3>
+                        <p>View department, year and CGPA assigned by admin.</p>
+                    </a>
+                    <a href="skills.html" class="menu-item">
+                        <h3>Skills & Certifications</h3>
+                        <p>Submit skills and certifications for admin approval.</p>
+                    </a>
+                    <a href="internship.html" class="menu-item">
+                        <h3>Internship Tracking</h3>
+                        <p>Add your internships and track verification status.</p>
+                    </a>
+                    <a href="placement.html" class="menu-item">
+                        <h3>Placement Tracking</h3>
+                        <p>Record placement details and final outcome.</p>
+                    </a>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        // Load dashboard data and insights on page load
+        window.addEventListener('DOMContentLoaded', () => {
+            loadDashboardData();
+            loadStudentInsights();
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Career Outcome Tracker - Login</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="auth-layout">
+        <div class="auth-left">
+            <div class="auth-left-content">
+                <div class="auth-icon">
+                    🎓
+                </div>
+                <h1>Career Outcome Tracker</h1>
+                <p>Track academic performance, skills, internships, and placements in one simple dashboard.</p>
+            </div>
+        </div>
+
+        <div class="auth-right">
+            <div class="auth-card">
+                <h2 class="auth-title">Welcome back</h2>
+                <p class="auth-subtitle">Sign in to access your dashboard.</p>
+
+                <div class="auth-role-tabs">
+                    <button type="button" class="auth-role-tab active" data-role="student">Student</button>
+                    <button type="button" class="auth-role-tab" data-role="admin">Admin</button>
+                </div>
+
+                <form id="loginForm" class="auth-form">
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email" placeholder="you@college.edu" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <input type="password" id="password" name="password" placeholder="••••••••" required>
+                    </div>
+                    <input type="hidden" id="role" name="role" value="student">
+                    <button type="submit" class="btn-primary">Sign in</button>
+                </form>
+
+                <!-- Demo credentials removed for production -->
+
+                <div id="errorMessage" class="error-message"></div>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+    <script>
+        // Simple JS to switch role tabs on login page only (frontend-side)
+        const roleTabs = document.querySelectorAll('.auth-role-tab');
+        const roleInput = document.getElementById('role');
+        if (roleTabs && roleInput) {
+            roleTabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    roleTabs.forEach(t => t.classList.remove('active'));
+                    tab.classList.add('active');
+                    roleInput.value = tab.getAttribute('data-role');
+
+                    const email = document.getElementById('email');
+                    if (tab.getAttribute('data-role') === 'admin') {
+                        email.placeholder = 'admin@college.edu';
+                    } else {
+                        email.placeholder = 'student@college.edu';
+                    }
+                });
+            });
+        }
+    </script>
+    <script>
+        // Ensure input boxes are empty on load and when switching roles
+        window.addEventListener('DOMContentLoaded', () => {
+            const email = document.getElementById('email');
+            const password = document.getElementById('password');
+            if (email) email.value = '';
+            if (password) password.value = '';
+            // Also clear on role change
+            const roleTabs = document.querySelectorAll('.auth-role-tab');
+            if (roleTabs) {
+                roleTabs.forEach(tab => tab.addEventListener('click', () => {
+                    if (email) email.value = '';
+                    if (password) password.value = '';
+                }));
+            }
+        });
+    </script>
+</body>
+
+</html>

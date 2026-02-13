@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Career Outcome Tracker</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="app-shell">
+        <aside class="sidebar">
+            <div class="sidebar-logo">
+                <div class="sidebar-logo-icon">📊</div>
+                <div>
+                    <div class="sidebar-logo-text">Career Tracker</div>
+                    <div class="sidebar-role">Admin Portal</div>
+                </div>
+            </div>
+            <ul class="sidebar-nav">
+                <li><a class="sidebar-link active" href="admin-dashboard.html"><span class="icon">🏠</span>Dashboard</a></li>
+                <li><a class="sidebar-link" href="#students"><span class="icon">👥</span>Students</a></li>
+                <li><a class="sidebar-link" href="#academic"><span class="icon">📚</span>Academic Records</a></li>
+                <li><a class="sidebar-link" href="#verifications"><span class="icon">✅</span>Verifications</a></li>
+                <li><a class="sidebar-link" href="#reports"><span class="icon">📈</span>Reports</a></li>
+                <li><button class="sidebar-link" style="width:100%;border:none;background:none;text-align:left;" onclick="logout()"><span class="icon">↩</span>Logout</button></li>
+            </ul>
+            <div class="sidebar-footer">Monitor outcomes across all departments.</div>
+        </aside>
+
+        <main class="app-main">
+            <div class="app-topbar">
+                <div>
+                    <h1>Admin Dashboard</h1>
+                    <p style="font-size:12px;color:#6b7280;margin-top:2px;">Overview of students, verifications and career outcomes.</p>
+                </div>
+            </div>
+
+            <div class="container" style="margin:0;padding:0;">
+                <div class="dashboard-cards">
+                    <div class="card">
+                        <h3>Total Students</h3>
+                        <p id="adminTotalStudents" class="card-value">—</p>
+                        <p style="font-size:12px;color:#6b7280;margin-top:6px;">Loaded from student list / report.</p>
+                    </div>
+                    <div class="card">
+                        <h3>Placed Students</h3>
+                        <p id="adminPlacedStudents" class="card-value">—</p>
+                        <p style="font-size:12px;color:#6b7280;margin-top:6px;">Placement status = Selected.</p>
+                    </div>
+                    <div class="card">
+                        <h3>Avg. CGPA</h3>
+                        <p id="adminAvgCgpa" class="card-value">—</p>
+                        <p style="font-size:12px;color:#6b7280;margin-top:6px;">Based on academic records.</p>
+                    </div>
+                    <div class="card">
+                        <h3>Pending Skill Requests</h3>
+                        <p id="adminPendingSkills" class="card-value">—</p>
+                        <p style="font-size:12px;color:#6b7280;margin-top:6px;">Loaded from pending skills section.</p>
+                    </div>
+                </div>
+
+                <div class="admin-actions">
+                    <div class="admin-left">
+                        <div class="admin-section" id="addStudent">
+                        <h2>Add New Student (Admin-Controlled)</h2>
+                        <form id="addStudentForm">
+                            <div class="form-group">
+                                <label for="newStudentEmail">Email</label>
+                                <input type="email" id="newStudentEmail" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="newStudentName">Name</label>
+                                <input type="text" id="newStudentName">
+                            </div>
+                            <div class="form-group">
+                                <label for="newStudentDepartment">Department (AIDS / IT / CSE / ECE)</label>
+                                <input type="text" id="newStudentDepartment" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="newStudentYear">Year</label>
+                                <select id="newStudentYear" required>
+                                    <option value="">Select Year</option>
+                                    <option value="4">4th Year (Final)</option>
+                                    <option value="3">3rd Year</option>
+                                    <option value="2">2nd Year</option>
+                                    <option value="1">1st Year</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="newStudentCgpa">Current CGPA</label>
+                                <input type="number" id="newStudentCgpa" step="0.01" min="0" max="10">
+                            </div>
+                            <div class="form-group">
+                                <label for="newStudentPassword">Password (leave blank to auto-generate)</label>
+                                <input type="text" id="newStudentPassword">
+                            </div>
+                            <button type="submit" class="btn-primary">Create Student</button>
+                        </form>
+                        <div id="addStudentMessage" class="message"></div>
+                    </div>
+
+                        <div class="admin-section" id="students">
+                        <h2>View All Students</h2>
+                        <button onclick="loadAllStudents()" class="btn-primary" style="max-width:220px;">Load Students</button>
+                        <div id="studentsList" class="data-list" style="margin-top:18px;"></div>
+                    </div>
+
+                        <div class="admin-section" id="academic">
+                        <h2>Update Student Academic Records</h2>
+                        <form id="updateAcademicForm">
+                            <div class="form-group">
+                                <label for="studentEmail">Student Email:</label>
+                                <input type="email" id="studentEmail" name="studentEmail" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="department">Department:</label>
+                                <input type="text" id="department" name="department" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="year">Year:</label>
+                                <select id="year" name="year" required>
+                                    <option value="">Select Year</option>
+                                    <option value="1">1st Year</option>
+                                    <option value="2">2nd Year</option>
+                                    <option value="3">3rd Year</option>
+                                    <option value="4">4th Year</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="cgpa">CGPA:</label>
+                                <input type="number" id="cgpa" name="cgpa" step="0.01" min="0" max="10" required>
+                            </div>
+                            <button type="submit" class="btn-primary">Update Academic Record</button>
+                        </form>
+                        <div id="academicMessage" class="message"></div>
+                    </div>
+
+                        <div class="admin-section" id="verifications">
+                        <h2>Verify Internship Details</h2>
+                        <form id="verifyInternshipForm">
+                            <div class="form-group">
+                                <label for="verifyStudentEmail">Student Email:</label>
+                                <input type="email" id="verifyStudentEmail" name="verifyStudentEmail" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="internshipIndex">Internship Index (0-based):</label>
+                                <input type="number" id="internshipIndex" name="internshipIndex" min="0" required>
+                            </div>
+                            <button type="submit" class="btn-primary">Verify Internship</button>
+                        </form>
+                        <div id="internshipMessage" class="message"></div>
+
+                        <h2 style="margin-top:26px;">Verify Placement Details</h2>
+                        <form id="verifyPlacementForm">
+                            <div class="form-group">
+                                <label for="verifyPlacementEmail">Student Email:</label>
+                                <input type="email" id="verifyPlacementEmail" name="verifyPlacementEmail" required>
+                            </div>
+                            <button type="submit" class="btn-primary">Verify Placement</button>
+                        </form>
+                        <div id="placementMessage" class="message"></div>
+
+                        </div>
+                    </div>
+
+                    <aside class="admin-right">
+                        <div class="admin-section" id="reports">
+                            <h2>Career Outcome Analytics</h2>
+                            <button onclick="generateReport()" class="btn-primary" style="max-width:240px;">Refresh Analytics</button>
+                            <div class="chart-container" style="margin-top:16px;">
+                                <h3 style="font-size:14px;margin-bottom:6px;">Department-wise Student Distribution</h3>
+                                <canvas id="deptStudentsChart" height="160"></canvas>
+                            </div>
+                            <div class="chart-container" style="margin-top:20px;">
+                                <h3 style="font-size:14px;margin-bottom:6px;">Placement Percentage per Department</h3>
+                                <canvas id="deptPlacementChart" height="160"></canvas>
+                            </div>
+                            <pre id="reportOutput" class="report-output" style="margin-top:16px;max-height:160px;overflow:auto;"></pre>
+                        </div>
+
+                        <div class="admin-section" id="pendingSkillsWidget">
+                            <h2>Review Skill Submissions</h2>
+                            <button onclick="loadPendingSkills()" class="btn-primary" style="max-width:240px;">Load Pending Skills</button>
+                            <div id="pendingSkillsList" class="data-list" style="margin-top:16px;"></div>
+                        </div>
+
+                        <div class="admin-section" id="drives">
+                            <h2>Placement Drives & Eligibility</h2>
+                            <form id="createDriveForm">
+                                <div class="form-group">
+                                    <label for="driveCompany">Company Name</label>
+                                    <input type="text" id="driveCompany" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="driveRole">Job Role</label>
+                                    <input type="text" id="driveRole" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="driveDate">Drive Date</label>
+                                    <input type="date" id="driveDate" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="driveMinCgpa">Minimum CGPA</label>
+                                    <input type="number" id="driveMinCgpa" step="0.1" min="0" max="10">
+                                </div>
+                                <div class="form-group">
+                                    <label for="driveMinInternships">Minimum Internships</label>
+                                    <input type="number" id="driveMinInternships" min="0">
+                                </div>
+                                <div class="form-group">
+                                    <label for="driveSkills">Required Skills (comma-separated)</label>
+                                    <input type="text" id="driveSkills" placeholder="Java, React, SQL">
+                                </div>
+                                <div class="form-group">
+                                    <label for="driveDepartments">Eligible Departments (comma-separated, e.g., AIDS, IT, CSE, ECE)</label>
+                                    <input type="text" id="driveDepartments" placeholder="AIDS, IT, CSE, ECE">
+                                </div>
+                                <button type="submit" class="btn-primary">Add Placement Drive</button>
+                            </form>
+                            <div id="driveMessage" class="message"></div>
+                            <div id="drivesList" class="data-list" style="margin-top:16px;"></div>
+                        </div>
+
+                        <div class="admin-section" id="passwordReset">
+                            <h2>Reset Student Password</h2>
+                            <form id="resetPasswordForm">
+                                <div class="form-group">
+                                    <label for="resetEmail">Student Email</label>
+                                    <input type="email" id="resetEmail" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="resetPassword">New Password</label>
+                                    <input type="text" id="resetPassword" required>
+                                </div>
+                                <button type="submit" class="btn-primary">Reset Password</button>
+                            </form>
+                            <div id="resetPasswordMessage" class="message"></div>
+                        </div>
+                    </aside>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        window.addEventListener('DOMContentLoaded', () => {
+            setupAdminForms();
+            setupAdminAnalytics();
+            setupPlacementDriveForms();
+        });
+    </script>
+</body>
+</html>

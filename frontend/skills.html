@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Skills & Certifications - Career Outcome Tracker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <h2>Career Outcome Tracker</h2>
+            <div class="nav-links">
+                <a href="student-dashboard.html" class="btn-secondary">Back to Dashboard</a>
+                <button onclick="logout()" class="btn-secondary">Logout</button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <h1>Skills & Certifications</h1>
+        
+        <div class="form-container">
+            <div id="skillsStatus" style="background:#e8f4f8;border:1px solid #b8daff;color:#0c5460;padding:12px;border-radius:6px;margin-bottom:16px;display:none;"></div>
+            <form id="skillsForm">
+                <div class="form-group">
+                    <label for="technicalSkills">Technical Skills (comma-separated):</label>
+                    <textarea id="technicalSkills" name="technicalSkills" rows="3" placeholder="e.g., Java, Python, JavaScript"></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="certifications">Certifications (comma-separated):</label>
+                    <textarea id="certifications" name="certifications" rows="3" placeholder="e.g., AWS Certified, Oracle Java"></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="projects">Projects (comma-separated):</label>
+                    <textarea id="projects" name="projects" rows="3" placeholder="e.g., E-commerce Website, Student Management System"></textarea>
+                </div>
+                <button type="submit" class="btn-primary">Submit Skills for Admin Approval</button>
+            </form>
+            <div id="message" class="message"></div>
+        </div>
+
+        <div class="list-container">
+            <h2>Approved Skills (Visible on Dashboard)</h2>
+            <div id="approvedSkillsView" class="data-list"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        window.addEventListener('DOMContentLoaded', () => {
+            loadSkillsData();
+        });
+    </script>
+</body>
+</html>
